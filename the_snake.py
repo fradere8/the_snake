@@ -64,13 +64,13 @@ clock = pygame.time.Clock()
 class GameObject:
     """Базовый класс для игровых объектов."""
 
-    def __init__(self, body_color, position):
+    def __init__(self, body_color=BOARD_BACKGROUND_COLOR,
+                 position=CENTER_POSITION):
         self.position = position
         self.body_color = body_color
 
     def draw(self):
         """Рисует объект на игровом поле."""
-        pass
 
     def draw_cell(self, position, color):
         """Рисует клетку на игровом поле."""
@@ -82,15 +82,15 @@ class GameObject:
 class Apple(GameObject):
     """Яблоко, которое собирает змейка."""
 
-    def __init__(self, snake_positions=None):
+    def __init__(self, snake_positions=()):
         super().__init__(
             position=self.randomize_position(snake_positions),
             body_color=APPLE_COLOR,
         )
 
-    def randomize_position(self, snake_positions):
+    def randomize_position(self, snake_positions=()):
         """Возвращает случайную свободную клетку поля."""
-        available_cells = BOARD_CELLS - set(snake_positions)
+        available_cells = BOARD_CELLS - set(snake_positions or [])
         if not available_cells:
             return self.position
         return choice(tuple(available_cells))
@@ -105,9 +105,9 @@ class Snake(GameObject):
 
     def __init__(
         self,
-        length,
-        positions,
-        direction,
+        length=1,
+        positions=None,
+        direction=None,
         last=None,
         next_direction=None,
         body_color=SNAKE_COLOR,

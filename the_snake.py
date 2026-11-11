@@ -92,7 +92,7 @@ class Apple(GameObject):
         """Возвращает случайную свободную клетку поля."""
         available_cells = BOARD_CELLS - set(snake_positions or [])
         if not available_cells:
-            return self.position
+            return CENTER_POSITION
         return choice(tuple(available_cells))
 
     def draw(self):
